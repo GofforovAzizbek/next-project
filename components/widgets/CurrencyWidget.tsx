@@ -16,7 +16,7 @@ export async function CurrencyWidget() {
   let badge = "Mock";
   try {
     rates = await getCurrencyRates();
-    badge = "Live";
+    badge = "Live · CBU";
   } catch {
     // keep fallback
   }

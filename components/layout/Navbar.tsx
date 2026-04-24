@@ -11,6 +11,9 @@ export function Navbar() {
         </Link>
 
         <nav className="hidden items-center gap-7 text-sm font-medium text-zinc-600 dark:text-zinc-300 md:flex">
+          <Link className="hover:text-zinc-950 dark:hover:text-white" href="/live">
+            Live
+          </Link>
           <Link className="hover:text-zinc-950 dark:hover:text-white" href="/">
             Home
           </Link>

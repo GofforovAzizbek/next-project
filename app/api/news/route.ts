@@ -1,11 +1,20 @@
 import { NextResponse } from "next/server";
 
-import { getAllNews } from "@/lib/news";
+import { getExternalNews } from "@/lib/api/externalNews";
 
 export async function GET(req: Request) {
-  const { searchParams } = new URL(req.url);
-  const category = searchParams.get("category");
-  const items = getAllNews().filter((n) => (category ? n.category === category : true));
-  return NextResponse.json({ ok: true, items });
-}
+  try {
+    const { searchParams } = new URL(req.url);
+    const source = (searchParams.get("source") ?? "all") as "all" | "kun.uz" | "sports.uz";
+    const limitRaw = searchParams.get("limit");
+    const limit = limitRaw ? Math.min(50, Math.max(1, Number(limitRaw))) : 18;
 
+    const items = await getExternalNews({ source, limit });
+    return NextResponse.json({ ok: true, items });
+  } catch (e) {
+    return NextResponse.json(
+      { ok: false, error: e instanceof Error ? e.message : "Unknown error" },
+      { status: 200 },
+    );
+  }
+}
