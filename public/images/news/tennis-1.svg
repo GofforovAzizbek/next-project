@@ -1,0 +1,14 @@
+<svg width="800" height="520" viewBox="0 0 800 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="800" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#102A43"/>
+      <stop offset="1" stop-color="#1B4332"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" rx="22" fill="url(#g)"/>
+  <circle cx="620" cy="140" r="120" fill="#FDE047" fill-opacity="0.24"/>
+  <circle cx="220" cy="380" r="160" fill="#60A5FA" fill-opacity="0.18"/>
+  <text x="40" y="92" fill="#FFFFFF" font-size="40" font-family="Arial, Helvetica, sans-serif" font-weight="700">Tennis</text>
+  <text x="40" y="140" fill="#FFFFFF" fill-opacity="0.75" font-size="18" font-family="Arial, Helvetica, sans-serif">Placeholder image</text>
+</svg>
+

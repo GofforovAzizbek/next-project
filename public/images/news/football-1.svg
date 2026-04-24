@@ -1,0 +1,14 @@
+<svg width="800" height="520" viewBox="0 0 800 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="800" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#064E3B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" rx="22" fill="url(#g)"/>
+  <circle cx="610" cy="170" r="110" fill="#22C55E" fill-opacity="0.16"/>
+  <path d="M520 170C520 120 560 80 610 80C660 80 700 120 700 170C700 220 660 260 610 260C560 260 520 220 520 170Z" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="10"/>
+  <text x="40" y="92" fill="#FFFFFF" font-size="40" font-family="Arial, Helvetica, sans-serif" font-weight="700">Football</text>
+  <text x="40" y="140" fill="#FFFFFF" fill-opacity="0.75" font-size="18" font-family="Arial, Helvetica, sans-serif">Placeholder image</text>
+</svg>
+
