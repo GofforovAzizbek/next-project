@@ -16,31 +16,28 @@ function withSpread(mid: number, spread = 0.007) {
 }
 
 export async function getCurrencyRates(): Promise<CurrencyRate[]> {
-  // Central Bank of Uzbekistan (CBU) official rates (UZS per 1 unit)
-  const res = await fetch("https://cbu.uz/uz/arkhiv-kursov-valyut/json/", {
+  // Free, no-key endpoint
+  const res = await fetch("https://open.er-api.com/v6/latest/USD", {
     next: { revalidate: 60 * 30 },
   });
   if (!res.ok) throw new Error(`Currency API failed: ${res.status}`);
+  const json = (await res.json()) as {
+    result?: string;
+    rates?: Record<string, number>;
+  };
+  if (json.result !== "success" || !json.rates)
+    throw new Error("Currency API invalid payload");
 
-  const json = (await res.json()) as Array<{
-    Ccy?: string;
-    Rate?: string;
-  }>;
-  if (!Array.isArray(json) || json.length === 0) throw new Error("Currency API invalid payload");
+  const uzsPerUsd = json.rates.UZS;
+  const eurPerUsd = json.rates.EUR;
+  const rubPerUsd = json.rates.RUB;
+  if (!uzsPerUsd || !eurPerUsd || !rubPerUsd)
+    throw new Error("Currency API missing rates");
 
-  const byCode = new Map<string, number>();
-  for (const row of json) {
-    const code = row.Ccy?.toUpperCase();
-    if (!code || !row.Rate) continue;
-    const rate = Number(String(row.Rate).replaceAll(",", "."));
-    if (!Number.isFinite(rate)) continue;
-    byCode.set(code, rate);
-  }
-
-  const usdToUzs = byCode.get("USD");
-  const eurToUzs = byCode.get("EUR");
-  const rubToUzs = byCode.get("RUB");
-  if (!usdToUzs || !eurToUzs || !rubToUzs) throw new Error("Currency API missing rates");
+  // Present as UZS values for 1 unit of each currency
+  const usdToUzs = uzsPerUsd;
+  const eurToUzs = uzsPerUsd / eurPerUsd;
+  const rubToUzs = uzsPerUsd / rubPerUsd;
 
   const usd = withSpread(usdToUzs);
   const eur = withSpread(eurToUzs);
